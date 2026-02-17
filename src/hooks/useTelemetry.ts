@@ -2,6 +2,12 @@ import { useEffect, useRef } from 'react';
 import { TelemetryEngine } from '../simulation/telemetryEngine';
 import { useTelemetryStore } from '../store/telemetryStore';
 
+let globalEngine: TelemetryEngine | null = null;
+
+export function getTelemetryEngine(): TelemetryEngine | null {
+  return globalEngine;
+}
+
 export function useTelemetry() {
   const engineRef = useRef<TelemetryEngine | null>(null);
   const updateTelemetry = useTelemetryStore((s) => s.updateTelemetry);
@@ -13,12 +19,14 @@ export function useTelemetry() {
       updateTelemetry(data);
     });
     engineRef.current = engine;
+    globalEngine = engine;
     engine.start();
     setSimulationRunning(true);
 
     return () => {
       engine.stop();
       setSimulationRunning(false);
+      globalEngine = null;
     };
   }, [updateTelemetry, setSimulationRunning]);
 
