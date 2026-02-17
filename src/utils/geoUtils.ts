@@ -43,3 +43,19 @@ export function moveToward(
     lng: lng + (targetLng - lng) * ratio,
   };
 }
+
+export function calculateRouteDistance(waypoints: { lat: number; lng: number }[]): number {
+  if (waypoints.length < 2) return 0;
+  let total = 0;
+  for (let i = 0; i < waypoints.length - 1; i++) {
+    total += haversineDistance(
+      waypoints[i].lat, waypoints[i].lng,
+      waypoints[i + 1].lat, waypoints[i + 1].lng
+    );
+  }
+  return total;
+}
+
+export function generateWaypointId(): string {
+  return `wp_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+}

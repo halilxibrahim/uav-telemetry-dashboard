@@ -57,6 +57,26 @@ export interface Waypoint {
   alt: number;
 }
 
+export type WaypointType = 'HOME' | 'TAKEOFF' | 'WAYPOINT' | 'LOITER' | 'LAND';
+
+export interface CustomWaypoint {
+  id: string;
+  lat: number;
+  lng: number;
+  altitude: number;
+  type: WaypointType;
+  loiterRadius?: number;
+  loiterTime?: number;
+  order: number;
+}
+
+export interface SavedRoute {
+  id: string;
+  name: string;
+  createdAt: number;
+  waypoints: CustomWaypoint[];
+}
+
 export interface HistoryPoint {
   time: number;
   value: number;

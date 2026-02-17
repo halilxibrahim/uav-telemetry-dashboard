@@ -1,14 +1,3 @@
-import type { Waypoint } from '../types/telemetry';
-
-export const WAYPOINTS: Waypoint[] = [
-  { lat: 39.9334, lng: 32.8597, alt: 50 },
-  { lat: 39.9380, lng: 32.8650, alt: 100 },
-  { lat: 39.9420, lng: 32.8550, alt: 120 },
-  { lat: 39.9450, lng: 32.8700, alt: 150 },
-  { lat: 39.9400, lng: 32.8620, alt: 80 },
-  { lat: 39.9334, lng: 32.8597, alt: 0 },
-];
-
 export const MAP_CENTER: [number, number] = [39.9334, 32.8597];
 export const MAP_ZOOM = 14;
 export const MAP_TILE_URL = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
