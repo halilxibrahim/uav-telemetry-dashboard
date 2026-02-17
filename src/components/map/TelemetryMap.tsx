@@ -5,11 +5,12 @@ import { DroneMarker } from './DroneMarker';
 import { FlightPath } from './FlightPath';
 import { Waypoints } from './Waypoints';
 import { Geofence } from './Geofence';
+import { RouteEditor } from './RouteEditor';
 import 'leaflet/dist/leaflet.css';
 
 export const TelemetryMap = memo(function TelemetryMap() {
   return (
-    <div className="w-full h-full rounded border border-slate-700/50 overflow-hidden">
+    <div className="w-full h-full rounded border border-slate-700/50 overflow-hidden relative">
       <MapContainer
         center={MAP_CENTER}
         zoom={MAP_ZOOM}
@@ -22,6 +23,7 @@ export const TelemetryMap = memo(function TelemetryMap() {
         <Waypoints />
         <FlightPath />
         <DroneMarker />
+        <RouteEditor />
       </MapContainer>
     </div>
   );
