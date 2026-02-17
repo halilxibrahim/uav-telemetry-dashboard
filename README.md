@@ -11,6 +11,10 @@ Real-time drone flight monitoring and visualization dashboard built with React, 
 
 A professional-grade UAV telemetry dashboard that simulates and visualizes real-time drone flight data. Features interactive maps, aviation-style instruments, historical charts, and an intelligent alert system — all in a dark avionic-themed interface.
 
+## Screenshot
+<img width="1433" height="661" alt="Ekran Resmi 2026-02-18 00 33 26" src="https://github.com/user-attachments/assets/addf564e-c552-4875-a886-a2144689e663" />
+
+
 ## Features
 
 - **Real-time Map** — Live drone position tracking with Leaflet, flight path history, waypoints, and geofence visualization
