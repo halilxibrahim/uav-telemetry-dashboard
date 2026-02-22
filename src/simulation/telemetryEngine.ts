@@ -55,19 +55,18 @@ export class TelemetryEngine {
       this.flightState = advanceFlight(this.flightState, this.customWaypoints);
     }
 
-    if (this.tickCount % 4 === 0) {
-      this.battery = Math.max(0, this.battery - 0.1);
-    }
-
     const elapsed = (Date.now() - this.startTime) / 1000;
     const { lat, lng, altitude, heading, currentWaypointIndex, completed, navigationMode } = this.flightState;
 
-    const pitch = clamp(addNoise(this.missionActive ? 2 : 0, 3), -30, 30);
-    const roll = clamp(addNoise(this.missionActive ? 0 : 0, 3), -45, 45);
-    const groundSpeed = !this.missionActive || completed || navigationMode === 'HOLD' 
-      ? 0 
-      : clamp(addNoise(12, 3), 0, 30);
-    const verticalSpeed = clamp(addNoise(0, 1), -5, 5);
+    if (this.missionActive && !completed && this.tickCount % 4 === 0) {
+      this.battery = Math.max(0, this.battery - 0.1);
+    }
+
+    const isFlying = this.missionActive && !completed && navigationMode !== 'HOLD';
+    const pitch = isFlying ? clamp(addNoise(2, 2), -30, 30) : 0;
+    const roll = isFlying ? clamp(addNoise(0, 2), -45, 45) : 0;
+    const groundSpeed = isFlying ? clamp(addNoise(12, 3), 0, 30) : 0;
+    const verticalSpeed = isFlying ? clamp(addNoise(0, 1), -5, 5) : 0;
 
     const temperature = clamp(25 - altitude * 0.04 + addNoise(0, 0.5), -10, 50);
     const pressure = clamp(1013 - altitude * 0.12 + addNoise(0, 1), 900, 1100);
